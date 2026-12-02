@@ -110,7 +110,7 @@ module.exports = async function handler(req, res) {
   <meta name="twitter:image" content="${escapeHtml(meta.image)}" />
 
   <link rel="icon" type="image/png" href="/assets/logo.png" />
-  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="stylesheet" href="/assets/styles.css?v=f7e2cd560b" />
   <script src="/api/config.js"></script>
 
   <!-- Schema.org Structured Data -->

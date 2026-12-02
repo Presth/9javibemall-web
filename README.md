@@ -77,6 +77,13 @@ Deploy the contents of `9javibemall-web/` to the root of your web server / stati
 
 ### Hosting Options
 
+#### cPanel Setup Node.js App
+
+1. Upload the project so `server.js`, `package.json`, `index.html`, `assets/`, and `public/` are directly inside the Application root. For this repository, the Application root is the full project directory.
+2. In **Setup Node.js App**, set **Application startup file** to `server.js` and **Application URL** to the site's domain root. Page and asset URLs start at `/`.
+3. Run `npm run build` in the Application root after replacing the site files to synchronize `public/assets/`, then restart the app from cPanel.
+4. Open `/assets/styles.css` on the deployed domain and confirm it returns `200` with a `text/css` content type. Configure both the root domain and `www` to reach this hosting account if both hostnames should serve the site.
+
 #### Vercel
 1. Install Vercel CLI: `npm i -g vercel`
 2. Run `vercel deploy --prod` inside `9javibemall-web/`

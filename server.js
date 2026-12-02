@@ -1,6 +1,6 @@
 /**
- * Standalone Local Server for 9jaVibeMall Web
- * Emulates Vercel routing, SSR serverless functions, and static assets locally.
+ * Node.js entry point for 9jaVibeMall Web.
+ * Serves SSR pages and static assets directly or through Phusion Passenger.
  */
 
 const http = require("http");
@@ -187,7 +187,7 @@ const server = http.createServer(async (req, res) => {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 Not Found | 9jaVibeMall</title>
-  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="stylesheet" href="/assets/styles.css?v=f7e2cd560b" />
 </head>
 <body>
   <main class="main-content state-card">
@@ -202,9 +202,10 @@ const server = http.createServer(async (req, res) => {
 </html>`);
 });
 
-if (require.main === module) {
+// Passenger requires the startup file and waits for the server to listen.
+if (require.main === module || global.PhusionPassenger) {
   server.listen(PORT, () => {
-    console.log(`9jaVibeMall Web server running at http://localhost:${PORT}`);
+    console.log("9jaVibeMall web server is listening.");
   });
 }
 
