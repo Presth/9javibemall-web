@@ -121,93 +121,6 @@ module.exports = async function handler(req, res) {
     ${breadcrumbJsonLd}
   </script>
 
-  <style>
-    .business-header {
-      position: relative;
-      background: var(--gray-900);
-      min-height: 180px;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    }
-    .business-banner {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.75;
-    }
-    .business-profile-row {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      gap: 1.25rem;
-      padding: 0 1.5rem;
-      margin-top: -45px;
-      z-index: 10;
-    }
-    .business-logo {
-      width: 90px;
-      height: 90px;
-      border-radius: 18px;
-      border: 4px solid var(--white);
-      background: var(--white);
-      object-fit: cover;
-      box-shadow: var(--shadow-md);
-    }
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 1rem;
-      margin-top: 1.25rem;
-    }
-    .product-mini-card {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .product-mini-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-    .product-mini-img {
-      width: 100%;
-      height: 140px;
-      object-fit: cover;
-      background: var(--gray-100);
-    }
-    .product-mini-info {
-      padding: 0.75rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .product-mini-title {
-      font-size: 0.875rem;
-      font-weight: 600;
-      line-height: 1.3;
-      margin-bottom: 0.35rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .product-mini-price {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-  </style>
 </head>
 <body>
 
@@ -228,8 +141,8 @@ module.exports = async function handler(req, res) {
   <main class="main-content">
 
     <!-- Breadcrumb navigation -->
-    <nav style="font-size: 0.85rem; color: var(--gray-500); margin-bottom: 1rem;">
-      <a href="/" style="color: var(--primary); text-decoration: none;">Home</a> &bull; 
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> &bull;
       <span style="color: var(--gray-700);">${escapeHtml(business.name)}</span>
     </nav>
 
@@ -267,10 +180,10 @@ module.exports = async function handler(req, res) {
         />
         <div style="padding-bottom: 0.5rem; flex: 1;">
           <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-            <h1 class="content-title" style="font-size: 1.6rem; margin: 0;">
+            <h1 class="content-title">
               ${escapeHtml(business.name)}
             </h1>
-            <span class="badge" style="background: var(--success); color: white; font-size: 0.75rem;">
+            <span class="badge">
               ✓ Verified Store
             </span>
           </div>
@@ -283,7 +196,7 @@ module.exports = async function handler(req, res) {
         </div>
       </div>
 
-      <div class="content-body" style="padding-top: 1.5rem;">
+      <div class="content-body">
         <!-- Store Description -->
         <div class="description-section" style="margin-top: 0;">
           <h3>About ${escapeHtml(business.name)}</h3>
@@ -305,7 +218,7 @@ module.exports = async function handler(req, res) {
     </article>
 
     <!-- Store Catalog with Real Crawlable HTML Links -->
-    <section class="card" style="padding: 1.5rem; margin-bottom: 2rem;">
+    <section class="card panel">
       <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gray-200); padding-bottom: 0.75rem;">
         <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0;">
           Store Products (${products.length})

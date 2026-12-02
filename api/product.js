@@ -143,10 +143,10 @@ module.exports = async function handler(req, res) {
   <main class="main-content">
 
     <!-- Breadcrumb navigation for crawler context -->
-    <nav style="font-size: 0.85rem; color: var(--gray-500); margin-bottom: 1rem;">
-      <a href="/" style="color: var(--primary); text-decoration: none;">Home</a> &bull; 
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> &bull;
       ${Array.isArray(product.categories) && product.categories[0]?.name ? `
-        <a href="/category/${encodeURIComponent(product.categories[0].name.toLowerCase())}" style="color: var(--primary); text-decoration: none;">
+        <a href="/category/${encodeURIComponent(product.categories[0].name.toLowerCase())}">
           ${escapeHtml(product.categories[0].name)}
         </a> &bull; ` : ""
       }
@@ -170,79 +170,83 @@ module.exports = async function handler(req, res) {
     <!-- Product Card Container with Pre-rendered Semantic HTML -->
     <article id="product-container" class="card">
       <div id="loaded-content">
-        <div class="media-gallery">
-          <img
-            id="product-main-img"
-            src="${escapeHtml(images[0])}"
-            alt="${escapeHtml(product.name)} - Authentic Nigerian Marketplace Product"
-            class="main-image"
-          />
-        </div>
-
-        ${images.length > 1 ? `
-        <div id="thumbnails-container" class="thumbnails-row">
-          ${images.map((img, idx) => `
-            <img
-              src="${escapeHtml(img)}"
-              alt="${escapeHtml(product.name)} - image ${idx + 1}"
-              class="thumb-item ${idx === 0 ? "active" : ""}"
-              onclick="document.getElementById('product-main-img').src='${escapeHtml(img)}'; document.querySelectorAll('.thumb-item').forEach(el=>el.classList.remove('active')); this.classList.add('active');"
-            />
-          `).join("")}
-        </div>
-        ` : ""}
-
-        <div class="content-body">
-          ${Array.isArray(product.categories) && product.categories.length > 0 ? `
-          <div id="categories-row" class="badge-row">
-            ${product.categories.map(cat => `
-              <span class="badge badge-gray">${escapeHtml(typeof cat === "string" ? cat : cat.name)}</span>
-            `).join("")}
-          </div>
-          ` : ""}
-
-          <h1 id="product-title" class="content-title">${escapeHtml(product.name)}</h1>
-
-          <div class="price-row">
-            <span id="product-price" class="price-current">${escapeHtml(formatNaira(meta.price))}</span>
-            ${meta.discount > 0 ? `
-              <span id="product-original-price" class="price-original">${escapeHtml(formatNaira(meta.basePrice))}</span>
-              <span id="product-discount-badge" class="price-discount">-${meta.discount}% OFF</span>
-            ` : ""}
-          </div>
-
-          <!-- Business / Seller Card with Real Crawlable Link -->
-          ${business ? `
-          <a id="business-link" href="${escapeHtml(businessUrl)}" class="vendor-card" style="display: flex;">
-            <img
-              id="business-avatar"
-              src="${escapeHtml(business.businessImage || '/assets/logo.png')}"
-              alt="${escapeHtml(business.name || 'Verified Vendor')} Store Logo"
-              class="vendor-avatar"
-              width="48"
-              height="48"
-            />
-            <div class="vendor-info">
-              <h4 id="business-name">${escapeHtml(business.name || "Verified Business")}</h4>
-              <p>Verified Seller &bull; View store and all items &rarr;</p>
+        <div class="product-layout">
+          <div class="product-media">
+            <div class="media-gallery">
+              <img
+                id="product-main-img"
+                src="${escapeHtml(images[0])}"
+                alt="${escapeHtml(product.name)} - Authentic Nigerian Marketplace Product"
+                class="main-image"
+              />
             </div>
-          </a>
-          ` : ""}
 
-          <!-- Description Section with Rich Content -->
-          <div class="description-section">
-            <h3>Product Description</h3>
-            <p id="product-desc" class="description-text" style="white-space: pre-line;">${escapeHtml(product.description || "No description provided.")}</p>
+            ${images.length > 1 ? `
+            <div id="thumbnails-container" class="thumbnails-row">
+              ${images.map((img, idx) => `
+                <img
+                  src="${escapeHtml(img)}"
+                  alt="${escapeHtml(product.name)} - image ${idx + 1}"
+                  class="thumb-item ${idx === 0 ? "active" : ""}"
+                  onclick="document.getElementById('product-main-img').src='${escapeHtml(img)}'; document.querySelectorAll('.thumb-item').forEach(el=>el.classList.remove('active')); this.classList.add('active');"
+                />
+              `).join("")}
+            </div>
+            ` : ""}
+
           </div>
+          <div class="content-body">
+            ${Array.isArray(product.categories) && product.categories.length > 0 ? `
+            <div id="categories-row" class="badge-row">
+              ${product.categories.map(cat => `
+                <span class="badge badge-gray">${escapeHtml(typeof cat === "string" ? cat : cat.name)}</span>
+              `).join("")}
+            </div>
+            ` : ""}
 
-          <!-- CTAs -->
-          <div class="cta-cluster">
-            <button id="btn-open-app-primary" class="btn btn-primary btn-lg" style="flex: 1;">
-              ⚡ Open in 9jaVibeMall
-            </button>
-            <a id="btn-download-primary" href="https://play.google.com/store/apps/details?id=com.stellarisnovatech.naijavibemall" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-lg dynamic-download-btn" style="flex: 1;">
-              Download Mobile App
+            <h1 id="product-title" class="content-title">${escapeHtml(product.name)}</h1>
+
+            <div class="price-row">
+              <span id="product-price" class="price-current">${escapeHtml(formatNaira(meta.price))}</span>
+              ${meta.discount > 0 ? `
+                <span id="product-original-price" class="price-original">${escapeHtml(formatNaira(meta.basePrice))}</span>
+                <span id="product-discount-badge" class="price-discount">-${meta.discount}% OFF</span>
+              ` : ""}
+            </div>
+
+            <!-- Business / Seller Card with Real Crawlable Link -->
+            ${business ? `
+            <a id="business-link" href="${escapeHtml(businessUrl)}" class="vendor-card" style="display: flex;">
+              <img
+                id="business-avatar"
+                src="${escapeHtml(business.businessImage || '/assets/logo.png')}"
+                alt="${escapeHtml(business.name || 'Verified Vendor')} Store Logo"
+                class="vendor-avatar"
+                width="48"
+                height="48"
+              />
+              <div class="vendor-info">
+                <h4 id="business-name">${escapeHtml(business.name || "Verified Business")}</h4>
+                <p>Verified Seller &bull; View store and all items</p>
+              </div>
             </a>
+            ` : ""}
+
+            <!-- Description Section with Rich Content -->
+            <div class="description-section">
+              <h3>Product Description</h3>
+              <p id="product-desc" class="description-text" style="white-space: pre-line;">${escapeHtml(product.description || "No description provided.")}</p>
+            </div>
+
+            <!-- CTAs -->
+            <div class="cta-cluster">
+              <button id="btn-open-app-primary" class="btn btn-primary btn-lg" style="flex: 1;">
+                ⚡ Open in 9jaVibeMall
+              </button>
+              <a id="btn-download-primary" href="https://play.google.com/store/apps/details?id=com.stellarisnovatech.naijavibemall" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-lg dynamic-download-btn" style="flex: 1;">
+                Download Mobile App
+              </a>
+            </div>
           </div>
         </div>
       </div>

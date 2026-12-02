@@ -35,48 +35,37 @@
   </header>
 
   <!-- Main Content -->
-  <main class="main-content" style="max-width: 760px;">
+  <main class="main-content policy-page">
 
     <!-- Breadcrumb -->
-    <nav style="font-size: 0.85rem; color: var(--gray-500); margin-bottom: 1.25rem;">
-      <a href="/" style="color: var(--primary); text-decoration: none;">Home</a> &bull; 
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> &bull;
       <span>Account & Data Deletion</span>
     </nav>
 
     <!-- Header Card -->
-    <section class="card" style="padding: 2rem 1.5rem; margin-bottom: 1.5rem;">
-      <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-        <div style="width: 52px; height: 52px; border-radius: 12px; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; flex-shrink: 0;">
-          🗑️
-        </div>
-        <div>
-          <h1 style="font-size: 1.6rem; font-weight: 800; color: var(--black); line-height: 1.2;">
-            Request Account & Data Deletion
-          </h1>
-          <p style="color: var(--gray-600); font-size: 0.9rem; margin-top: 0.25rem;">
-            App: <strong>9jaVibeMall</strong> &bull; Developer: <strong>Stellaris Nova Tech</strong>
-          </p>
-        </div>
-      </div>
-
-      <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">
+    <section class="page-intro">
+      <div class="tile-icon" aria-hidden="true">🗑️</div>
+      <h1>Request Account & Data Deletion</h1>
+      <p class="policy-app">App: <strong>9jaVibeMall</strong> &bull; Developer: <strong>Stellaris Nova Tech</strong></p>
+      <p>
         At <strong>9jaVibeMall</strong>, we value your privacy and give you full control over your personal data. In compliance with Google Play User Data policies, this page allows you to submit a formal request to permanently delete your 9jaVibeMall account and all associated personal information.
       </p>
     </section>
 
     <!-- Data Retention & Deletion Policy Details -->
-    <section class="card" style="padding: 1.75rem 1.5rem; margin-bottom: 1.5rem;">
-      <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--black); margin-bottom: 1rem;">
+    <section class="card panel">
+      <h2>
         What Data is Deleted and Retained
       </h2>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem;">
+      <div class="policy-grid">
         <!-- Data Deleted -->
-        <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-md); padding: 1.25rem;">
-          <h3 style="font-size: 1rem; font-weight: 700; color: #991b1b; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+        <div class="policy-deleted">
+          <h3>
             <span>✓</span> Data That Will Be Permanently Deleted
           </h3>
-          <ul style="padding-left: 1.25rem; font-size: 0.875rem; color: #7f1d1d; line-height: 1.6;">
+          <ul>
             <li>Account credentials (email, phone number, encrypted passwords).</li>
             <li>Profile information (name, avatar, user role, bio).</li>
             <li>Saved delivery and billing addresses.</li>
@@ -87,14 +76,14 @@
         </div>
 
         <!-- Data Retained -->
-        <div style="background: #f8fafc; border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 1.25rem;">
-          <h3 style="font-size: 1rem; font-weight: 700; color: var(--gray-900); display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+        <div>
+          <h3>
             <span>ℹ️</span> Data Retained for Legal & Tax Compliance
           </h3>
           <p style="font-size: 0.85rem; color: var(--gray-600); line-height: 1.5; margin-bottom: 0.5rem;">
             Under applicable Nigerian financial, accounting, and anti-fraud statutory regulations:
           </p>
-          <ul style="padding-left: 1.25rem; font-size: 0.85rem; color: var(--gray-600); line-height: 1.6;">
+          <ul>
             <li><strong>Completed Transaction Records:</strong> Order invoices, payment receipts, and settlement logs are retained for up to 6 years as mandated by tax and financial laws.</li>
             <li><strong>Anonymization:</strong> Retained records are completely disassociated from your active personal profile and strictly isolated from any marketing or operational use.</li>
           </ul>
@@ -110,8 +99,8 @@
     </section>
 
     <!-- Method 1: Web Request Form -->
-    <section class="card" style="padding: 1.75rem 1.5rem; margin-bottom: 1.5rem;" id="request-form-section">
-      <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--black); margin-bottom: 0.5rem;">
+    <section class="card panel" id="request-form-section">
+      <h2>
         Submit Account Deletion Request
       </h2>
       <p style="color: var(--gray-600); font-size: 0.9rem; margin-bottom: 1.5rem;">
@@ -143,7 +132,7 @@
           <input type="text" id="full-name" class="form-input" placeholder="e.g. Chukwudi Adeleke" required />
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+        <div class="form-row">
           <div class="form-group">
             <label class="form-label" for="email">Registered Email Address <span class="required">*</span></label>
             <input type="email" id="email" class="form-input" placeholder="name@example.com" required />
@@ -185,8 +174,8 @@
     </section>
 
     <!-- Method 2: In-App Instructions -->
-    <section class="card" style="padding: 1.5rem;">
-      <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--black); margin-bottom: 0.75rem;">
+    <section class="card panel">
+      <h2>
         Alternative: Delete Account in 9jaVibeMall Mobile App
       </h2>
       <p style="color: var(--gray-600); font-size: 0.9rem; margin-bottom: 0.75rem;">

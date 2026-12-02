@@ -103,57 +103,6 @@ module.exports = async function handler(req, res) {
     ${breadcrumbJsonLd}
   </script>
 
-  <style>
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 1rem;
-      margin-top: 1.25rem;
-    }
-    .product-mini-card {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .product-mini-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-    .product-mini-img {
-      width: 100%;
-      height: 140px;
-      object-fit: cover;
-      background: var(--gray-100);
-    }
-    .product-mini-info {
-      padding: 0.75rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .product-mini-title {
-      font-size: 0.875rem;
-      font-weight: 600;
-      line-height: 1.3;
-      margin-bottom: 0.35rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .product-mini-price {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-  </style>
 </head>
 <body>
 
@@ -172,22 +121,21 @@ module.exports = async function handler(req, res) {
 
   <!-- Main Content -->
   <main class="main-content">
-    <nav style="font-size: 0.85rem; color: var(--gray-500); margin-bottom: 1rem;">
-      <a href="/" style="color: var(--primary); text-decoration: none;">Home</a> &bull; 
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> &bull;
       <span style="color: var(--gray-700);">${escapeHtml(formattedCategory)}</span>
     </nav>
 
-    <section class="card" style="padding: 2rem 1.5rem; margin-bottom: 2rem; text-align: center;">
-      <span class="badge" style="margin-bottom: 0.75rem;">Category Showcase</span>
-      <h1 class="content-title" style="font-size: 2rem; margin-bottom: 0.5rem;">
+    <section class="page-intro">
+      <h1>
         ${escapeHtml(formattedCategory)}
       </h1>
-      <p style="color: var(--gray-600); max-width: 600px; margin: 0 auto;">
+      <p>
         ${escapeHtml(description)}
       </p>
     </section>
 
-    <section class="card" style="padding: 1.5rem; margin-bottom: 2rem;">
+    <section class="card panel">
       <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0 0 1rem 0;">
         Available Items (${products.length})
       </h2>

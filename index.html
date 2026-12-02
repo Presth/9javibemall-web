@@ -82,6 +82,55 @@
   <!-- Main Content -->
   <main class="main-content">
 
+    <section class="card home-hero" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <p class="hero-kicker">Nigeria’s campus &amp; local marketplace</p>
+        <h1 id="home-title">Shop local.<br /><span>Discover more.</span></h1>
+        <p>Find fashion, tech, food and campus essentials from verified Nigerian businesses.</p>
+        <div class="cta-cluster">
+          <a href="https://play.google.com/store/apps/details?id=com.stellarisnovatech.naijavibemall" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg dynamic-download-btn">
+            Download 9jaVibeMall
+          </a>
+          <a href="naijavibemall://" class="btn btn-outline btn-lg" onclick="triggerAppOpen('naijavibemall://')">
+            Launch Mobile App
+          </a>
+        </div>
+      </div>
+      <figure class="hero-image">
+        <img src="/assets/marketplace-hero.jpg" alt="" fetchpriority="high" />
+      </figure>
+    </section>
+
+    <section class="market-categories" aria-labelledby="categories-title">
+      <h2 class="section-heading" id="categories-title">Explore categories</h2>
+      <div class="category-links">
+        <a href="/category/fashion"><span class="tile-icon" aria-hidden="true">👗</span>Fashion</a>
+        <a href="/category/electronics"><span class="tile-icon" aria-hidden="true">📱</span>Electronics</a>
+        <a href="/category/beauty"><span class="tile-icon" aria-hidden="true">💄</span>Beauty &amp; Care</a>
+        <a href="/category/groceries"><span class="tile-icon" aria-hidden="true">🛒</span>Groceries</a>
+        <a href="/category/food"><span class="tile-icon" aria-hidden="true">🍔</span>Food &amp; Dining</a>
+        <a href="/category/services"><span class="tile-icon" aria-hidden="true">🛠️</span>Campus Services</a>
+      </div>
+    </section>
+
+    <div class="feature-grid">
+      <div class="card panel">
+        <span class="tile-icon" aria-hidden="true">🛍️</span>
+        <h3>Verified Stores</h3>
+        <p>Browse verified merchants, read genuine buyer reviews, and shop with confidence on every transaction.</p>
+      </div>
+      <div class="card panel">
+        <span class="tile-icon" aria-hidden="true">⚡</span>
+        <h3>Instant Checkout</h3>
+        <p>Secure online payment integration with Paystack, split deliveries, and reliable doorstep logistics.</p>
+      </div>
+      <div class="card panel">
+        <span class="tile-icon" aria-hidden="true">📱</span>
+        <h3>Seamless Sharing</h3>
+        <p>Share products and stores with deep links that open instantly in-app or display complete details on the web.</p>
+      </div>
+    </div>
+
     <!-- Smart App Banner -->
     <div class="smart-app-banner">
       <div class="smart-banner-info">
@@ -94,94 +143,6 @@
       <a href="naijavibemall://" class="btn btn-primary" onclick="triggerAppOpen('naijavibemall://', true)">
         Open in App
       </a>
-    </div>
-
-    <!-- Hero Card -->
-    <section class="card" style="padding: 2.5rem 1.5rem; text-align: center;">
-      <div style="max-width: 600px; margin: 0 auto;">
-        <span class="badge" style="margin-bottom: 1rem; font-size: 0.85rem; padding: 0.35rem 0.85rem;">
-          🚀 Welcome to the Future of Commerce
-        </span>
-        <h1 class="content-title" style="font-size: 2.25rem; margin-bottom: 1rem;">
-          Connect, Shop &amp; Grow with Nigeria's Vibrant Marketplace
-        </h1>
-        <p style="color: var(--gray-600); font-size: 1.05rem; margin-bottom: 2rem; line-height: 1.6;">
-          From trending fashion and tech gadgets to campus essentials and food vendors, 9jaVibeMall connects you with verified Nigerian businesses at unbeatable prices.
-        </p>
-
-        <div class="cta-cluster" style="justify-content: center;">
-          <a href="https://play.google.com/store/apps/details?id=com.stellarisnovatech.naijavibemall" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg dynamic-download-btn">
-            Download 9jaVibeMall
-          </a>
-          <a href="naijavibemall://" class="btn btn-dark btn-lg" onclick="triggerAppOpen('naijavibemall://')">
-            Launch Mobile App
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Popular Categories (Crawlable Internal Links) -->
-    <section class="card" style="padding: 1.75rem 1.5rem; margin-bottom: 2rem;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-        <h2 style="font-size: 1.35rem; font-weight: 700; margin: 0;">
-          Explore Marketplace Categories
-        </h2>
-        <span style="font-size: 0.85rem; color: var(--gray-500);">Verified Vendors</span>
-      </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.85rem;">
-        <a href="/category/fashion" class="btn btn-outline" style="text-align: center; padding: 0.85rem 0.5rem; font-size: 0.9rem; text-decoration: none;">
-          👗 Fashion
-        </a>
-        <a href="/category/electronics" class="btn btn-outline" style="text-align: center; padding: 0.85rem 0.5rem; font-size: 0.9rem; text-decoration: none;">
-          📱 Electronics
-        </a>
-        <a href="/category/beauty" class="btn btn-outline" style="text-align: center; padding: 0.85rem 0.5rem; font-size: 0.9rem; text-decoration: none;">
-          💄 Beauty &amp; Care
-        </a>
-        <a href="/category/groceries" class="btn btn-outline" style="text-align: center; padding: 0.85rem 0.5rem; font-size: 0.9rem; text-decoration: none;">
-          🛒 Groceries
-        </a>
-        <a href="/category/food" class="btn btn-outline" style="text-align: center; padding: 0.85rem 0.5rem; font-size: 0.9rem; text-decoration: none;">
-          🍔 Food &amp; Dining
-        </a>
-        <a href="/category/services" class="btn btn-outline" style="text-align: center; padding: 0.85rem 0.5rem; font-size: 0.9rem; text-decoration: none;">
-          🛠️ Campus Services
-        </a>
-      </div>
-    </section>
-
-    <!-- Key Highlights -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
-      <div class="card" style="padding: 1.5rem;">
-        <div style="width: 44px; height: 44px; border-radius: 10px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1rem;">
-          🛍️
-        </div>
-        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Verified Stores</h3>
-        <p style="color: var(--gray-600); font-size: 0.9rem; line-height: 1.5;">
-          Browse verified merchants, read genuine buyer reviews, and shop with confidence on every transaction.
-        </p>
-      </div>
-
-      <div class="card" style="padding: 1.5rem;">
-        <div style="width: 44px; height: 44px; border-radius: 10px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1rem;">
-          ⚡
-        </div>
-        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Instant Checkout</h3>
-        <p style="color: var(--gray-600); font-size: 0.9rem; line-height: 1.5;">
-          Secure online payment integration with Paystack, split deliveries, and reliable doorstep logistics.
-        </p>
-      </div>
-
-      <div class="card" style="padding: 1.5rem;">
-        <div style="width: 44px; height: 44px; border-radius: 10px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1rem;">
-          📱
-        </div>
-        <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Seamless Sharing</h3>
-        <p style="color: var(--gray-600); font-size: 0.9rem; line-height: 1.5;">
-          Share products and stores with deep links that open instantly in-app or display complete details on the web.
-        </p>
-      </div>
     </div>
 
     <!-- Download Card -->

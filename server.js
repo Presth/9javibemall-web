@@ -182,12 +182,22 @@ const server = http.createServer(async (req, res) => {
   // Fallback 404
   res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
   res.end(`<!DOCTYPE html>
-<html>
-<head><title>404 Not Found | 9jaVibeMall</title></head>
-<body style="font-family: sans-serif; text-align: center; padding: 3rem;">
-  <h1>404 - Not Found</h1>
-  <p>The requested page does not exist.</p>
-  <a href="/">Go to Homepage</a>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Not Found | 9jaVibeMall</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <main class="main-content state-card">
+    <article class="card state-content">
+      <p class="badge">404</p>
+      <h1 class="content-title">Page not found</h1>
+      <p>The requested page does not exist.</p>
+      <a href="/" class="btn btn-primary">Go to Homepage</a>
+    </article>
+  </main>
 </body>
 </html>`);
 });

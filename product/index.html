@@ -62,7 +62,7 @@
     <article id="product-container" class="card">
       
       <!-- Skeleton Loader (Initial State) -->
-      <div id="skeleton-loader">
+      <div id="skeleton-loader" class="product-layout">
         <div class="skeleton skeleton-media"></div>
         <div class="content-body">
           <div class="skeleton skeleton-title"></div>
@@ -75,52 +75,55 @@
 
       <!-- Loaded Product Content (Hidden initially) -->
       <div id="loaded-content" style="display: none;">
-        <div class="media-gallery">
-          <img id="product-main-img" src="/assets/logo.png" alt="Product Image" class="main-image" />
-        </div>
-        <div id="thumbnails-container" class="thumbnails-row" style="display: none;"></div>
-
-        <div class="content-body">
-          <div id="categories-row" class="badge-row"></div>
-
-          <h1 id="product-title" class="content-title">Product Title</h1>
-
-          <div class="price-row">
-            <span id="product-price" class="price-current">₦0.00</span>
-            <span id="product-original-price" class="price-original" style="display: none;">₦0.00</span>
-            <span id="product-discount-badge" class="price-discount" style="display: none;">-0%</span>
-          </div>
-
-          <!-- Business Card -->
-          <a id="business-link" href="#" class="vendor-card" style="display: none;">
-            <img id="business-avatar" src="/assets/logo.png" alt="Vendor" class="vendor-avatar" />
-            <div class="vendor-info">
-              <h4 id="business-name">Verified Business</h4>
-              <p>Tap to view store & other items &rarr;</p>
+        <div class="product-layout">
+          <div class="product-media">
+            <div class="media-gallery">
+              <img id="product-main-img" src="/assets/logo.png" alt="Product Image" class="main-image" />
             </div>
-          </a>
-
-          <!-- Description -->
-          <div class="description-section">
-            <h3>Product Description</h3>
-            <p id="product-desc" class="description-text">No description provided.</p>
+            <div id="thumbnails-container" class="thumbnails-row" style="display: none;"></div>
           </div>
+          <div class="content-body">
+            <div id="categories-row" class="badge-row"></div>
 
-          <!-- CTAs -->
-          <div class="cta-cluster">
-            <button id="btn-open-app-primary" class="btn btn-primary btn-lg" style="flex: 1;">
-              ⚡ Open in 9jaVibeMall
-            </button>
-            <a id="btn-download-primary" href="#" class="btn btn-dark btn-lg dynamic-download-btn" style="flex: 1;">
-              Download Mobile App
+            <h1 id="product-title" class="content-title">Product Title</h1>
+
+            <div class="price-row">
+              <span id="product-price" class="price-current">₦0.00</span>
+              <span id="product-original-price" class="price-original" style="display: none;">₦0.00</span>
+              <span id="product-discount-badge" class="price-discount" style="display: none;">-0%</span>
+            </div>
+
+            <!-- Business Card -->
+            <a id="business-link" href="#" class="vendor-card" style="display: none;">
+              <img id="business-avatar" src="/assets/logo.png" alt="Vendor" class="vendor-avatar" />
+              <div class="vendor-info">
+                <h4 id="business-name">Verified Business</h4>
+                <p>Tap to view store &amp; other items</p>
+              </div>
             </a>
+
+            <!-- Description -->
+            <div class="description-section">
+              <h3>Product Description</h3>
+              <p id="product-desc" class="description-text">No description provided.</p>
+            </div>
+
+            <!-- CTAs -->
+            <div class="cta-cluster">
+              <button id="btn-open-app-primary" class="btn btn-primary btn-lg" style="flex: 1;">
+                ⚡ Open in 9jaVibeMall
+              </button>
+              <a id="btn-download-primary" href="#" class="btn btn-dark btn-lg dynamic-download-btn" style="flex: 1;">
+                Download Mobile App
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Error State (Hidden initially) -->
-      <div id="error-state" class="content-body" style="display: none; text-align: center; padding: 3rem 1.5rem;">
-        <div style="font-size: 3rem; margin-bottom: 1rem;">📦</div>
+      <div id="error-state" class="state-content" style="display: none;">
+        <div class="tile-icon state-icon" aria-hidden="true">📦</div>
         <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;" id="error-title">
           Product Not Found
         </h2>
